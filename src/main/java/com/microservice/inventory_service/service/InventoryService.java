@@ -13,6 +13,7 @@ public class InventoryService {
 
     @Transactional(readOnly = true)
     public boolean isInStock(String skuCode){
-        return inventoryRepository.findByskuCode().isPresent();
+        return inventoryRepository.findBySkuCode(skuCode)
+                .isPresent();
     }
 }
